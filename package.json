@@ -1,0 +1,34 @@
+{
+  "name": "@avioweave/water",
+  "version": "0.1.0",
+  "description": "AvioWeave Water: rivers, lakes, ponds and the ocean for browser flight sims — currents, flooding, ice, drought, in-stream channel boulders/riprap, bank-erosion retaining walls (gabion / riprap-faced / sheet-pile) and small rocky-streambed cascades. Part of the AvioWeave family.",
+  "type": "module",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src/",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "peerDependencies": {
+    "three": ">=0.170.0"
+  },
+  "devDependencies": {
+    "three": "0.187.0"
+  },
+  "keywords": ["avioweave", "three", "threejs", "procedural", "rivers", "hydrology", "boulders", "riprap", "retaining-wall", "bank-stabilization", "waterfall", "cascade", "flight-simulator"],
+  "author": "Lewis Moten",
+  "license": "MIT",
+  "homepage": "https://avioweave.github.io/water/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/avioweave/water.git"
+  },
+  "private": true
+}
