@@ -1,5 +1,8 @@
 # AvioWeave Water
 
+<img src="icon.svg" width="72" height="72" alt="icon" align="right">
+
+
 Rivers, lakes, ponds and the ocean for browser flight sims: currents, flooding, ice and drought.
 
 Part of the [AvioWeave](https://github.com/avioweave) family.
