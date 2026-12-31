@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AvioWeave Water demo</title>
+<meta name="description" content="Real-time animated three.js rivers and lakes: a flow/wave shader, shoreline depth tint, calm vs flowing states, and seasonal ice cover.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AvioWeave Water">
+<meta property="og:description" content="Real-time animated three.js rivers and lakes: a flow/wave shader, shoreline depth tint, calm vs flowing states, and seasonal ice cover.">
+<meta property="og:url" content="https://avioweave.github.io/water/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="AvioWeave Water">
+<meta name="twitter:description" content="Real-time animated three.js rivers and lakes: a flow/wave shader, shoreline depth tint, calm vs flowing states, and seasonal ice cover.">
+<link rel="stylesheet" href="demo.css">
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js", "three/addons/": "./vendor/addons/" } }</script>
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
+</head>
+<body>
+<header>
+  <h1>AvioWeave Water <small>demo</small></h1>
+  <p class="lede">Animated rivers and lakes with a flow/wave shader and a shoreline depth tint. Drag to orbit,
+    right-drag to pan, scroll to zoom. <a href="https://github.com/avioweave/water#readme">How to use it</a></p>
+</header>
+<main>
+  <figure class="view" id="view">
+    <canvas id="scene" tabindex="0" aria-label="3D view of the generated water surface"></canvas>
+    <p class="nogl" hidden>This browser can't draw 3D (no WebGL 2), so the water can't be shown.</p>
+  </figure>
+  <aside class="side">
+    <fieldset class="grp">
+      <legend>Water body</legend>
+      <label>Type <select id="waterType">
+        <option value="lake">Lake</option>
+        <option value="river">River</option>
+      </select></label>
+      <label>Seed <input type="number" id="seed" value="7" min="0" step="1"> <button type="button" id="randomize">New</button></label>
+      <label>Wave ht <input type="range" id="waveHeight" min="0.05" max="1.5" step="0.05" value="0.6"> <span id="waveHeightOut"></span></label>
+    </fieldset>
+    <fieldset class="grp">
+      <legend>State</legend>
+      <label>Flow <select id="flowState">
+        <option value="calm">Calm</option>
+        <option value="flowing">Flowing</option>
+      </select></label>
+      <label class="row"><input type="checkbox" id="iceCover"> Ice cover (frozen)</label>
+    </fieldset>
+    <fieldset class="grp">
+      <legend>Playback</legend>
+      <label>Speed <input type="range" id="speed" min="0" max="4" step="0.1" value="1"> <span id="speedOut"></span></label>
+    </fieldset>
+  </aside>
+</main>
+<script type="module" src="demo.js"></script>
+</body>
+</html>
