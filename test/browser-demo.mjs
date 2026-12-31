@@ -44,7 +44,11 @@ async function samplePixels() {
 
 async function check(name, setup) {
   await page.evaluate(setup);
-  await page.waitForTimeout(80);
+  await page.waitForTimeout(150);
+  // render twice: a material swap (e.g. frozen ice) needs one frame to finish compiling its
+  // shader program before readPixels reflects it, otherwise the first frame can read back black.
+  await page.evaluate(() => window.demo.render());
+  await page.waitForTimeout(50);
   await page.evaluate(() => window.demo.render());
   const colors = await samplePixels();
   results.checks.push({ name, colors, ok: colors > 30 });
