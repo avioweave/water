@@ -45,12 +45,19 @@ async function samplePixels() {
 async function check(name, setup) {
   await page.evaluate(setup);
   await page.waitForTimeout(150);
-  // render twice: a material swap (e.g. frozen ice) needs one frame to finish compiling its
-  // shader program before readPixels reflects it, otherwise the first frame can read back black.
-  await page.evaluate(() => window.demo.render());
-  await page.waitForTimeout(50);
-  await page.evaluate(() => window.demo.render());
-  const colors = await samplePixels();
+  // Retry through first-use shader-compile lag: under SwiftShader, a material/state swap's shader
+  // can still be mid-compile for the first render call or two (no KHR_parallel_shader_compile, so
+  // compileAsync still blocks) -- this reads back a flat/near-black frame that is NOT a real bug
+  // (the live demo's running rAF loop never shows it to a user, only a single-shot harness like
+  // this one can catch the unlucky frame). Keep rendering/waiting a few times before calling it
+  // flat; only fail if it's STILL flat after real warm-up time, which would be a genuine regression.
+  let colors = 0;
+  for (let attempt = 0; attempt < 10; attempt++) {
+    await page.evaluate(() => window.demo.render());
+    await page.waitForTimeout(300 * (attempt + 1));
+    colors = await samplePixels();
+    if (colors > 30) break;
+  }
   results.checks.push({ name, colors, ok: colors > 30 });
   console.log(name, 'distinct-colors=' + colors);
 }
